@@ -1,0 +1,69 @@
+{
+  "name": "image-comment",
+  "displayName": "Image Comment",
+  "description": "View images in VS Code, box any part, and add a comment about it to your AI chat.",
+  "version": "0.1.1",
+  "publisher": "s3nc0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/S3nc0/image-comment.git"
+  },
+  "preview": true,
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "keywords": [
+    "image",
+    "png",
+    "screenshot",
+    "annotate",
+    "ai"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "imageComment.preview",
+        "displayName": "Image Comment",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.{png,jpg,jpeg,jpe,gif,webp,avif,bmp,ico,PNG,JPG,JPEG,GIF,WEBP,AVIF,BMP,ICO}"
+          }
+        ]
+      },
+      {
+        "viewType": "imageComment.svg",
+        "displayName": "Image Comment",
+        "priority": "option",
+        "selector": [
+          {
+            "filenamePattern": "*.{svg,SVG}"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "playwright-core": "^1.66.1"
+  }
+}
